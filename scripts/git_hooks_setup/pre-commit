@@ -1,0 +1,31 @@
+#!/bin/sh
+
+set -eu
+
+# Locate the pre-commit script relative to this hook.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+PRE_COMMIT_SCRIPT="$REPO_ROOT/scripts/git_hooks_setup/notebook_pre_commit.py"
+
+if [ ! -f "$PRE_COMMIT_SCRIPT" ]; then
+    echo "Error: Notebook pre-commit script was not found: $PRE_COMMIT_SCRIPT" >&2
+    exit 1
+fi
+
+# Use explicitly configured Python interpreter if provided.
+if [ -n "${NOTEBOOK_HOOK_PYTHON:-}" ]; then
+    exec "$NOTEBOOK_HOOK_PYTHON" "$PRE_COMMIT_SCRIPT"
+fi
+
+# Try standard Python command.
+if command -v python >/dev/null 2>&1; then
+    exec python "$PRE_COMMIT_SCRIPT"
+fi
+
+# Windows Python launcher fallback.
+if command -v py >/dev/null 2>&1; then
+    exec py -3 "$PRE_COMMIT_SCRIPT"
+fi
+
+echo "Error: Python 3 was not found." >&2
+exit 1
