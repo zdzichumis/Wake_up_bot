@@ -7510,12 +7510,12 @@ a.anchor-link {
 </style>
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d6cafb11-e5d7-4e11-84bd-ac0a5d48c723">
+<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=52eff15e-250e-45ce-99eb-c316aef47cc3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">nest_asyncio</span>
@@ -7526,7 +7526,14 @@ a.anchor-link {
 <span class="kn">import</span> <span class="nn">sys</span>
 <span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"../libs"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()))</span>
+<span class="k">def</span> <span class="nf">find_root</span><span class="p">(</span><span class="n">start</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"libs"</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">start</span><span class="p">,</span> <span class="o">*</span><span class="n">start</span><span class="o">.</span><span class="n">parents</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="n">marker</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">p</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Project root not found with subfolder libs."</span><span class="p">)</span>
+
+<span class="n">ROOT</span> <span class="o">=</span> <span class="n">find_root</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"libs"</span><span class="p">))</span>
 
 <span class="kn">from</span> <span class="nn">env_loading</span> <span class="kn">import</span> <span class="n">_get_str_env</span>
 
@@ -7540,18 +7547,57 @@ a.anchor-link {
 <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
 
 <span class="n">bot</span> <span class="o">=</span> <span class="n">create_bot</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Registered commands before start:"</span><span class="p">,</span>
+      <span class="p">[</span><span class="n">cmd</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">bot</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">get_commands</span><span class="p">()])</span>
 <span class="n">task</span> <span class="o">=</span> <span class="n">loop</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">bot</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">TOKEN</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4c123c09-04d9-43bc-8c73-c58d3874c558">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Registered commands before start: ['close', 'run', 'wake_up', 'play', 'stop', 'upload']
+Synced commands: ['close', 'run', 'wake_up', 'play', 'stop', 'upload']
+Logged in as Wake up bot#9003 (id: 1336294316020334633)
+Empty fragment detected, first 5 members were chosen as suggestions.
+Found members with full names containing text a: ['aseal (czyrek134)', 'adusia (ugztsh)', 'aikiro (_aikiro_)', 'aivor (_szon)', 'alanneku (alaneku33)']
+Found members with full names containing text ad: ['adusia (ugztsh)', 'don radon (radzik5182)', 'dziadek (tiger.hacker)', 'grass enjoyer (drade_on)', 'gustaw ii adolf (gustaw_2_adolf)']
+czyrek134
+Full name adusia (ugztsh) was successfully matched with a member.
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>D:\Moje aplikacje\Wake up bot\libs\Wake_up_bot.pyw:347: RuntimeWarning: coroutine 'create_bot.&lt;locals&gt;._wake_up_member' was never awaited
+  _wake_up_member(interaction, chosen_member)
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Bot has been closed.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c123c09-04d9-43bc-8c73-c58d3874c558">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">await</span> <span class="n">bot</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -7561,138 +7607,19 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b2ae2cec-1770-4f1f-8a5c-7c4e9f0f58dc">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">asyncio</span>
-<span class="kn">from</span> <span class="nn">unittest.mock</span> <span class="kn">import</span> <span class="n">Mock</span><span class="p">,</span> <span class="n">AsyncMock</span><span class="p">,</span> <span class="n">patch</span>
-<span class="kn">import</span> <span class="nn">Wake_up_bot</span>
-<span class="kn">from</span> <span class="nn">Wake_up_bot</span> <span class="kn">import</span> <span class="n">run</span><span class="p">,</span> <span class="n">wake_up</span>
-<span class="kn">import</span> <span class="nn">discord</span>
-<span class="kn">import</span> <span class="nn">subprocess</span>
-
-<span class="sd">"""</span>
-<span class="sd">wake_up_coro = getattr(Wake_up_bot, "wake_up", None).callback</span>
-<span class="sd">run_coro = getattr(Wake_up_bot, "run", None).callback</span>
-<span class="sd">wake_up_coro.callback</span>
-
-<span class="sd">if wake_up_coro is None:</span>
-<span class="sd">    raise RuntimeError("Couldn't find 'wake_up' function in Wake_up_bot module. Check the name.")</span>
-
-<span class="sd">if run_coro is None:</span>
-<span class="sd">    print("Note: 'run' command wasn't found. run command tests will be skipped. (If it's named differently, adjust the import.)")</span>
-
-<span class="sd">wake_up_test = run_coro.callback</span>
-<span class="sd">run_test = run_coro.callback</span>
-<span class="sd">"""</span>
-
-<span class="k">def</span> <span class="nf">make_fake_voice_member</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"targetuser"</span><span class="p">,</span> <span class="n">member_id</span><span class="o">=</span><span class="mi">2222</span><span class="p">,</span> <span class="n">voice_channel</span><span class="o">=</span><span class="n">Mock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ChannelA"</span><span class="p">)):</span>
-    <span class="n">channel_a</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ChannelA"</span><span class="p">)</span>
-    <span class="n">channel_b</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ChannelB"</span><span class="p">)</span>
-
-    <span class="n">voice_state</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">()</span>
-    <span class="n">voice_state</span><span class="o">.</span><span class="n">channel</span> <span class="o">=</span> <span class="n">voice_channel</span>
-
-    <span class="n">member</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Member:"</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
-    <span class="n">member</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="n">member_id</span>
-    <span class="n">member</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-    <span class="n">member</span><span class="o">.</span><span class="n">display_name</span> <span class="o">=</span> <span class="n">name</span>
-    <span class="n">member</span><span class="o">.</span><span class="n">voice</span> <span class="o">=</span> <span class="n">voice_state</span>
-    <span class="n">member</span><span class="o">.</span><span class="n">move_to</span> <span class="o">=</span> <span class="n">AsyncMock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"move_to"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">member</span><span class="p">,</span> <span class="n">channel_a</span><span class="p">,</span> <span class="n">channel_b</span>
-
-<span class="k">def</span> <span class="nf">make_fake_guild</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">channel1_obj</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">channel2_obj</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="n">guild</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Guild"</span><span class="p">)</span>
-    <span class="n">guild</span><span class="o">.</span><span class="n">members</span> <span class="o">=</span> <span class="n">members</span>
-    <span class="n">guild</span><span class="o">.</span><span class="n">get_channel</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">(</span><span class="n">side_effect</span><span class="o">=</span><span class="k">lambda</span> <span class="n">cid</span><span class="p">:</span> <span class="n">channel1_obj</span> <span class="k">if</span> <span class="n">cid</span> <span class="o">==</span> <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">CHANNEL_1_ID</span> <span class="k">else</span> <span class="p">(</span><span class="n">channel2_obj</span> <span class="k">if</span> <span class="n">cid</span> <span class="o">==</span> <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">CHANNEL_2_ID</span> <span class="k">else</span> <span class="kc">None</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">guild</span>
-
-<span class="k">def</span> <span class="nf">make_fake_ctx</span><span class="p">(</span><span class="n">guild</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">author_id</span><span class="o">=</span><span class="mi">1111</span><span class="p">):</span>
-    <span class="n">ctx</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Context"</span><span class="p">)</span>
-    <span class="n">ctx</span><span class="o">.</span><span class="n">send</span> <span class="o">=</span> <span class="n">AsyncMock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ctx.send"</span><span class="p">)</span>
-    <span class="n">ctx</span><span class="o">.</span><span class="n">guild</span> <span class="o">=</span> <span class="n">guild</span>
-    <span class="n">ctx</span><span class="o">.</span><span class="n">author</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">()</span>
-    <span class="n">ctx</span><span class="o">.</span><span class="n">author</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="n">author_id</span>
-    <span class="n">ctx</span><span class="o">.</span><span class="n">author</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Invoker"</span>
-    <span class="n">ctx</span><span class="o">.</span><span class="n">author</span><span class="o">.</span><span class="n">display_name</span> <span class="o">=</span> <span class="s2">"Invoker"</span>
-    <span class="k">return</span> <span class="n">ctx</span>
-
-<span class="k">async</span> <span class="k">def</span> <span class="nf">test_run_command_simulation</span><span class="p">(</span><span class="n">command_str</span><span class="o">=</span><span class="s2">"echo hello"</span><span class="p">):</span>
-
-    <span class="n">ctx</span> <span class="o">=</span> <span class="n">make_fake_ctx</span><span class="p">()</span>
-    <span class="n">fake_proc</span> <span class="o">=</span> <span class="n">Mock</span><span class="p">()</span>
-    <span class="n">fake_proc</span><span class="o">.</span><span class="n">stdout</span> <span class="o">=</span> <span class="s2">"Hello world</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="n">fake_proc</span><span class="o">.</span><span class="n">stderr</span> <span class="o">=</span> <span class="s2">""</span>
-
-    <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">object</span><span class="p">(</span><span class="n">subprocess</span><span class="p">,</span> <span class="s2">"run"</span><span class="p">,</span> <span class="n">return_value</span><span class="o">=</span><span class="n">fake_proc</span><span class="p">)</span> <span class="k">as</span> <span class="n">mocked_run</span><span class="p">:</span>
-        <span class="k">await</span> <span class="n">run_test</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="n">command_str</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"subprocess.run called with:"</span><span class="p">,</span> <span class="n">mocked_run</span><span class="o">.</span><span class="n">call_args</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"ctx.send calls:"</span><span class="p">,</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">args</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">send</span><span class="o">.</span><span class="n">await_args_list</span><span class="p">])</span>
-
-<span class="k">async</span> <span class="k">def</span> <span class="nf">test_wake_up_simulation</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">"targetuser"</span><span class="p">,</span> <span class="n">voice_channel</span><span class="o">=</span><span class="n">Mock</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ChannelA"</span><span class="p">)):</span>
-    <span class="n">member</span><span class="p">,</span> <span class="n">channel_a</span><span class="p">,</span> <span class="n">channel_b</span> <span class="o">=</span> <span class="n">make_fake_voice_member</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">username</span><span class="p">,</span> <span class="n">voice_channel</span><span class="o">=</span><span class="n">voice_channel</span><span class="p">)</span>
-
-    <span class="n">orig_c1</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">Wake_up_bot</span><span class="p">,</span> <span class="s2">"CHANNEL_1_ID"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">orig_c2</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">Wake_up_bot</span><span class="p">,</span> <span class="s2">"CHANNEL_2_ID"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">orig_c1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">CHANNEL_1_ID</span> <span class="o">=</span> <span class="mi">111111</span>
-        <span class="k">if</span> <span class="n">orig_c2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">CHANNEL_2_ID</span> <span class="o">=</span> <span class="mi">222222</span>
-
-        <span class="n">guild</span> <span class="o">=</span> <span class="n">make_fake_guild</span><span class="p">(</span><span class="n">members</span><span class="o">=</span><span class="p">[</span><span class="n">member</span><span class="p">],</span> <span class="n">channel1_obj</span><span class="o">=</span><span class="n">channel_a</span><span class="p">,</span> <span class="n">channel2_obj</span><span class="o">=</span><span class="n">channel_b</span><span class="p">)</span>
-        <span class="n">ctx</span> <span class="o">=</span> <span class="n">make_fake_ctx</span><span class="p">(</span><span class="n">guild</span><span class="o">=</span><span class="n">guild</span><span class="p">,</span> <span class="n">author_id</span><span class="o">=</span><span class="mi">9999</span><span class="p">)</span>
-
-        <span class="n">orig_gid</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">Wake_up_bot</span><span class="p">,</span> <span class="s2">"GUILD_ID"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">GUILD_ID</span> <span class="o">=</span> <span class="kc">None</span>
-
-        <span class="n">orig_admin</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">Wake_up_bot</span><span class="p">,</span> <span class="s2">"ADMIN_USER_ID"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">ADMIN_USER_ID</span> <span class="o">=</span> <span class="mi">1234567890</span>
-
-        <span class="n">y</span> <span class="o">=</span> <span class="n">wake_up</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
-        <span class="k">await</span> <span class="n">wake_up</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">username</span><span class="p">)</span>
-        <span class="c1">#await wake_up_test(ctx, username)</span>
-
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"ctx.send await calls:"</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">call</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">send</span><span class="o">.</span><span class="n">await_args_list</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">" -"</span><span class="p">,</span> <span class="n">call</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
-
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"member.move_to await call count:"</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">move_to</span><span class="o">.</span><span class="n">await_count</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">member</span><span class="o">.</span><span class="n">move_to</span><span class="o">.</span><span class="n">await_count</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">"member.move_to await args (first few):"</span><span class="p">,</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">args</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">member</span><span class="o">.</span><span class="n">move_to</span><span class="o">.</span><span class="n">await_args_list</span><span class="p">][:</span><span class="mi">4</span><span class="p">])</span>
-
-    <span class="k">finally</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">orig_c1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">CHANNEL_1_ID</span> <span class="o">=</span> <span class="n">orig_c1</span>
-        <span class="k">if</span> <span class="n">orig_c2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">CHANNEL_2_ID</span> <span class="o">=</span> <span class="n">orig_c2</span>
-        <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">GUILD_ID</span> <span class="o">=</span> <span class="n">orig_gid</span>
-        <span class="n">Wake_up_bot</span><span class="o">.</span><span class="n">ADMIN_USER_ID</span> <span class="o">=</span> <span class="n">orig_admin</span>
-</pre></div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>False</pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9be708d0-e240-4498-b182-8d3b6d5436a8">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">await</span> <span class="n">test_wake_up_simulation</span><span class="p">(</span><span class="s2">"targetuser"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=57e8319e-ac86-4aed-9715-f4e4c8542348">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1f85af15-1a0e-4a8b-b819-60d577e11e7b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
